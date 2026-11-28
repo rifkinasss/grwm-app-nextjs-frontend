@@ -1,0 +1,133 @@
+.grwm-sales {
+  --background: #f5f6f9;
+  --border: #e1e4e9;
+  --muted-foreground: #64748b;
+}
+
+.sales-dashboard-heading {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.sales-dashboard-subtitle {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.sales-monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sales-monitor-card {
+  display: flex;
+  min-width: 0;
+  min-height: 164px;
+  flex-direction: row;
+  align-items: center;
+  gap: 17px;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff 65%, #fff8f8);
+  padding: 22px;
+  box-shadow: 0 6px 20px rgb(15 23 42 / 4%);
+}
+
+.sales-monitor-card:hover {
+  border-color: #fca5a5;
+}
+
+.sales-monitor-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sales-monitor-card h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sales-monitor-card p {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sales-monitor-unread,
+.sales-monitor-unread:hover {
+  border-color: var(--primary);
+  background: #fff1f3;
+  box-shadow: 0 0 0 1px var(--primary), 0 0 0 7px #ffc5ce, 0 6px 22px rgb(230 0 18 / 15%);
+}
+
+.sales-monitor-ring {
+  display: grid;
+  width: 106px;
+  height: 106px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #fff5f6, inset 0 0 6px rgb(230 0 18 / 8%);
+}
+
+.sales-monitor-ring > span {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 7%);
+}
+
+@media (max-width: 1100px) {
+  .sales-monitor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .sales-dashboard-heading {
+    font-size: 17px;
+  }
+
+  .sales-monitor-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 12px) / 2);
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+    padding: 8px 8px 12px;
+    margin: -8px -8px 0;
+  }
+
+  .sales-monitor-card {
+    min-height: 222px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    scroll-snap-align: start;
+  }
+
+  .sales-monitor-ring {
+    width: 64px;
+    height: 64px;
+  }
+
+  .sales-monitor-ring > span {
+    width: 50px;
+    height: 50px;
+    font-size: 15px;
+  }
+}
